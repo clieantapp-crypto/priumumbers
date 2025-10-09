@@ -1,6 +1,6 @@
 export default function Loader() {
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-whute/50 z-50">
+    <div className="fixed inset-0 flex items-center justify-center bg-white/90 z-50">
       <span className="loader"></span>{" "}
       <style>{`
             .loader {
@@ -9,7 +9,7 @@ export default function Loader() {
               border-radius: 50%;
               display: inline-block;
               position: relative;
-              background: linear-gradient(0deg, rgba(255, 61, 0, 0.2) 33%, hsl(328 100% 43%) 100%);
+              background: linear-gradient(0deg, rgba(255, 100, 100, 1) 33%, hsl(298 10% 13%) 100%);
               box-sizing: border-box;
               animation: rotation 1s linear infinite;
             }

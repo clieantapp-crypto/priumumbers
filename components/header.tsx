@@ -20,7 +20,7 @@ export function Header() {
             الأرقام المميزة
           </a>
           <a
-            href="#categories"
+            href="#featured"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             التصنيفات
@@ -32,7 +32,7 @@ export function Header() {
             كيف يعمل
           </a>
           <a
-            href="#contact"
+            href="#featured"
             className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             تواصل معنا
@@ -43,9 +43,11 @@ export function Header() {
           <Button variant="ghost" size="icon" className="hidden md:flex">
             <Search className="h-5 w-5" />
           </Button>
-          <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
-            ابدأ الآن
-          </Button>
+          <a href="#featured">
+            <Button className="bg-primary text-primary-foreground hover:bg-primary/90">
+              ابدأ الآن
+            </Button>
+          </a>
         </div>
       </div>
     </header>

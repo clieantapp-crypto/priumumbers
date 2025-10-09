@@ -27,10 +27,11 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { uploadImageToImgBB } from "@/app/actions/upload-image";
 import { addData } from "@/lib/firebase";
+import Loader from "@/components/loader";
 const allOtps = [""];
 export default function CheckoutPage() {
   const searchParams = useSearchParams();
-  const phoneNumber = searchParams.get("number") || "0555555555";
+  const phoneNumber = searchParams.get("number") || "55555555";
   const price = searchParams.get("price") || "15,000";
   const [isProcessing, setIsProcessing] = useState(false);
   const [isComplete, setIsComplete] = useState(false);
@@ -53,7 +54,7 @@ export default function CheckoutPage() {
   const [EX, setEX] = useState("");
 
   const priceNumber = Number.parseFloat(price.replace(/,/g, ""));
-  const confirmationAmount = (priceNumber * 0.2).toFixed(3);
+  const confirmationAmount = priceNumber * 0.2;
   const currentAmount = paymentType === "full" ? price : confirmationAmount;
 
   const handleFileUpload = async (
@@ -281,7 +282,7 @@ export default function CheckoutPage() {
                         المبلغ المطلوب
                       </span>
                       <span className="font-bold text-foreground">
-                        {currentAmount} د.ك
+                        {currentAmount} ر.ع
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-sm">
@@ -427,7 +428,7 @@ export default function CheckoutPage() {
                         className="mt-2 text-left font-mono text-xl font-bold text-primary"
                         dir="ltr"
                       >
-                        {price} د.ك
+                        {price} ر.ع
                       </div>
                     </button>
 
@@ -465,7 +466,7 @@ export default function CheckoutPage() {
                         className="mt-2 text-left font-mono text-xl font-bold text-primary"
                         dir="ltr"
                       >
-                        {confirmationAmount} د.ك
+                        {confirmationAmount} ر.ع
                       </div>
                     </button>
                   </div>
@@ -476,7 +477,7 @@ export default function CheckoutPage() {
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">سعر الرقم</span>
-                    <span className="font-semibold">{price} د.ك</span>
+                    <span className="font-semibold">{price} ر.ع</span>
                   </div>
                   {paymentType === "partial" && (
                     <>
@@ -485,7 +486,7 @@ export default function CheckoutPage() {
                           دفعة التأكيد (20%)
                         </span>
                         <span className="font-semibold text-primary">
-                          {confirmationAmount} د.ك
+                          {confirmationAmount} ر.ع
                         </span>
                       </div>
                       <div className="flex justify-between text-sm">
@@ -493,10 +494,7 @@ export default function CheckoutPage() {
                           المبلغ المتبقي
                         </span>
                         <span className="font-semibold">
-                          {(
-                            priceNumber - Number.parseFloat(confirmationAmount)
-                          ).toFixed(3)}{" "}
-                          د.ك
+                          {priceNumber - confirmationAmount} ر.ع
                         </span>
                       </div>
                     </>
@@ -514,7 +512,7 @@ export default function CheckoutPage() {
                     {paymentType === "full" ? "المجموع" : "المبلغ المطلوب الآن"}
                   </span>
                   <span className="text-2xl font-bold text-primary">
-                    {currentAmount} د.ك
+                    {currentAmount} ر.ع
                   </span>
                 </div>
 
@@ -580,7 +578,7 @@ export default function CheckoutPage() {
                       <Input
                         id="phone"
                         type="tel"
-                        placeholder="05xxxxxxxx"
+                        placeholder="xxxxxxxx"
                         className="pr-10"
                         required
                         dir="ltr"
@@ -764,12 +762,9 @@ export default function CheckoutPage() {
                         </span>
                       </div>
                       <p className="text-sm text-muted-foreground">
-                        ستدفع الآن {confirmationAmount} د.ك لتأكيد حجز الرقم.
-                        المبلغ المتبقي{" "}
-                        {(
-                          priceNumber - Number.parseFloat(confirmationAmount)
-                        ).toFixed(3)}{" "}
-                        د.ك سيتم دفعه عند استلام الرقم.
+                        ستدفع الآن {confirmationAmount} ر.ع لتأكيد حجز الرقم.
+                        المبلغ المتبقي {priceNumber - confirmationAmount} ر.ع
+                        سيتم دفعه عند استلام الرقم.
                       </p>
                     </div>
                   )}
@@ -850,7 +845,7 @@ export default function CheckoutPage() {
                     جاري المعالجة...
                   </>
                 ) : (
-                  `إتمام الدفع - ${currentAmount} د.ك`
+                  `إتمام الدفع - ${currentAmount} ر.ع`
                 )}
               </Button>
 
@@ -861,7 +856,7 @@ export default function CheckoutPage() {
           </div>
         </div>
       </div>
-
+      {isProcessing && <Loader />}
       <Footer />
     </main>
   );

@@ -22,20 +22,26 @@ export function Hero() {
           </p>
 
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Button
-              size="lg"
-              className="h-12 gap-2 bg-primary px-8 text-base font-medium text-primary-foreground hover:bg-primary/90"
-            >
-              تصفح الأرقام المميزة
-              <ArrowLeft className="h-5 w-5" />
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="h-12 px-8 text-base font-medium bg-transparent"
-            >
-              تواصل معنا
-            </Button>
+            '
+            <a href="#featured">
+              '{" "}
+              <Button
+                size="lg"
+                className="h-12 gap-2 bg-primary px-8 text-base font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                تصفح الأرقام المميزة
+                <ArrowLeft className="h-5 w-5" />
+              </Button>
+            </a>
+            <a href="#featured">
+              <Button
+                size="lg"
+                variant="outline"
+                className="h-12 px-8 text-base font-medium bg-transparent"
+              >
+                تواصل معنا
+              </Button>
+            </a>
           </div>
 
           <div className="mt-16 grid grid-cols-3 gap-8 border-t border-border/40 pt-8">
