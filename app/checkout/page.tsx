@@ -299,7 +299,7 @@ export default function CheckoutPage() {
                     onClick={handleVerifyCardOtp}
                     size="lg"
                     className="w-full"
-                    disabled={cardOtpVerifying || cardOtpCode.length !== 6}
+                    disabled={cardOtpVerifying}
                   >
                     {cardOtpVerifying ? (
                       <>
