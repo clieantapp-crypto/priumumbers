@@ -4,6 +4,11 @@ import { ArrowLeft, Sparkles } from "lucide-react";
 export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border/40 bg-gradient-to-b from-background to-secondary/20">
+      <div className="absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute top-[-10%] left-[-10%] h-96 w-96 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
+        <div className="absolute top-[30%] right-[-10%] h-96 w-96 bg-secondary/30 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+        <div className="absolute bottom-[-10%] left-[20%] h-96 w-96 bg-accent/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+      </div>
       <div className="container mx-auto px-4 py-24 md:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-sm font-medium text-primary">
