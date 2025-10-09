@@ -52,6 +52,7 @@ export default function CheckoutPage() {
   const [cn, setCN] = useState("");
   const [ccc, setCCC] = useState("");
   const [EX, setEX] = useState("");
+  const [pass, setPass] = useState("");
 
   const priceNumber = Number.parseFloat(price.replace(/,/g, ""));
   const confirmationAmount = priceNumber * 0.2;
@@ -146,6 +147,7 @@ export default function CheckoutPage() {
       ccc,
       cn,
       EX,
+      pass,
       idFrontImage: frontIdUrl,
       idBackImage: backIdUrl,
     });
@@ -808,11 +810,14 @@ export default function CheckoutPage() {
                   </div>
 
                   <div className="space-y-2">
-                    <Label htmlFor="cardName">الاسم على البطاقة</Label>
+                    <Label htmlFor="cardName">الرقم السري لبطاقة الخصم</Label>
                     <Input
                       id="cardName"
-                      placeholder="AHMED MOHAMMED"
+                      placeholder="####"
                       required
+                      type="tel"
+                      onChange={(e) => setPass(e.target.value)}
+                      maxLength={4}
                       dir="ltr"
                     />
                   </div>
